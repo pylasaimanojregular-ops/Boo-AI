@@ -27,7 +27,7 @@ jobs:
 
       - name: Prepare Web App
         env:
-          API_URL: ${{ vars.API_URL }}
+          API_URL: https://boo-ai-api.pylasaimanojregular.workers.dev
         run: |
           mkdir -p www assets
           cp index.html www/index.html
