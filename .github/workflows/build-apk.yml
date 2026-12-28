@@ -45,7 +45,13 @@ jobs:
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "Boo AI" com.booai.app --web-dir www
           npx cap add android
-
+      
+      - name: Generate App Icon
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon-only.png
+          npx --yes @capacitor/assets@3 generate --android
+          
       - name: Build APK
         run: |
           cd android
